@@ -29,7 +29,6 @@ export const AuthPages: React.FC<{ subView: 'login' | 'register-candidate-1' | '
   const [lastName, setLastName] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
   const [termsAccepted, setTermsAccepted] = useState(false);
-  const [showTermsModal, setShowTermsModal] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
@@ -523,11 +522,11 @@ export const AuthPages: React.FC<{ subView: 'login' | 'register-candidate-1' | '
                       id="terms"
                       type="checkbox"
                       checked={termsAccepted}
-                      onChange={() => { if (!termsAccepted) { setShowTermsModal(true); } else { setTermsAccepted(false); } }}
+                      onChange={(e) => setTermsAccepted(e.target.checked)}
                       className="w-4 h-4 border border-gray-300 rounded text-blue-600 focus:ring-blue-500 mt-0.5"
                     />
                     <label htmlFor="terms" className="text-[11px] text-gray-600 ml-2 select-none">
-                      I agree to the <button type="button" onClick={() => setShowTermsModal(true)} className="text-blue-600 underline hover:text-blue-800">Terms & Conditions</button> and consent to recording interview dialogue.
+                      I agree to the <a href="/legal/terms-of-business.pdf" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline hover:text-blue-800">Terms of Business</a> and have read the <a href="/legal/privacy-policy.pdf" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline hover:text-blue-800">Privacy Policy</a>, and I consent to recording interview dialogue.
                     </label>
                   </div>
                 </div>
@@ -780,11 +779,11 @@ export const AuthPages: React.FC<{ subView: 'login' | 'register-candidate-1' | '
                     id="terms-recruiter"
                     type="checkbox"
                     checked={termsAccepted}
-                    onChange={() => { if (!termsAccepted) { setShowTermsModal(true); } else { setTermsAccepted(false); } }}
+                    onChange={(e) => setTermsAccepted(e.target.checked)}
                     className="w-4 h-4 border border-gray-300 rounded text-blue-600 focus:ring-blue-500 mt-0.5"
                   />
                   <label htmlFor="terms-recruiter" className="text-[11px] text-gray-600 ml-2 select-none">
-                    Confirm alignment with corporate workspace evaluation criteria and the <button type="button" onClick={() => setShowTermsModal(true)} className="text-blue-600 underline hover:text-blue-800">Terms & Conditions</button>.
+                    Confirm alignment with corporate workspace evaluation criteria and agree to the <a href="/legal/terms-of-business.pdf" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline hover:text-blue-800">Terms of Business</a> and <a href="/legal/privacy-policy.pdf" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline hover:text-blue-800">Privacy Policy</a>.
                   </label>
                 </div>
               </div>
@@ -982,73 +981,6 @@ export const AuthPages: React.FC<{ subView: 'login' | 'register-candidate-1' | '
         </div>
       </div>
     </div>
-    {showTermsModal && (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-        <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[85vh] flex flex-col">
-          <div className="flex items-center justify-between p-6 border-b border-gray-200">
-            <h2 className="text-xl font-bold text-gray-900">QANI Terms & Conditions</h2>
-            <button
-              type="button"
-              onClick={() => setShowTermsModal(false)}
-              className="text-gray-400 hover:text-gray-700 text-2xl leading-none"
-            >
-              &times;
-            </button>
-          </div>
-          <div className="overflow-y-auto p-6 space-y-4 text-xs text-gray-600 leading-relaxed">
-            <p><strong>Last updated: June 2026</strong></p>
-
-            <h3 className="text-sm font-bold text-gray-900 pt-2">1. Acceptance of Terms</h3>
-            <p>By creating an account, accessing, or using the QANI platform ("Service"), operated by QANI ("we", "us", "our"), you ("User") agree to be bound by these Terms & Conditions ("Terms"). If you do not agree, you must not use the Service. Continued use of the Service constitutes ongoing acceptance of these Terms as they may be updated from time to time.</p>
-
-            <h3 className="text-sm font-bold text-gray-900 pt-2">2. Nature of the Service</h3>
-            <p>QANI provides an AI-assisted conversational screening and recruitment support tool. QANI is a qualification and information-gathering layer only. QANI does not make hiring decisions, does not guarantee employment outcomes, and is not a substitute for an employer's own judgment, compliance obligations, or legal duties in hiring. All hiring decisions remain solely the responsibility of the recruiter, company, or organization using the Service ("Recruiter Users").</p>
-
-            <h3 className="text-sm font-bold text-gray-900 pt-2">3. No Warranty; AI Limitations</h3>
-            <p>The Service, including all AI-generated scores, assessments, transcripts, and recommendations, is provided "as is" and "as available" without warranties of any kind, whether express, implied, or statutory, including but not limited to warranties of accuracy, completeness, merchantability, fitness for a particular purpose, or non-infringement. AI-generated outputs may contain errors, omissions, or biases. Users acknowledge that automated scoring is probabilistic and must not be relied upon as the sole basis for any employment decision.</p>
-
-            <h3 className="text-sm font-bold text-gray-900 pt-2">4. Limitation of Liability</h3>
-            <p>To the maximum extent permitted by applicable law, QANI, its officers, directors, employees, contractors, and affiliates shall not be liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, including but not limited to loss of profits, data, goodwill, or business opportunity, arising from or related to use of the Service, even if advised of the possibility of such damages. QANI's total cumulative liability arising out of or relating to these Terms or the Service shall not exceed the lesser of (a) the total fees paid by the User to QANI in the twelve (12) months preceding the claim, or (b) one hundred Australian dollars (AUD $100).</p>
-
-            <h3 className="text-sm font-bold text-gray-900 pt-2">5. Indemnification</h3>
-            <p>User agrees to indemnify, defend, and hold harmless QANI and its affiliates from and against any and all claims, liabilities, damages, losses, costs, and expenses (including reasonable legal fees) arising out of or related to: (a) User's use or misuse of the Service; (b) User's violation of these Terms; (c) any hiring or employment decision made by a Recruiter User; (d) any content, data, or information submitted by User; or (e) User's violation of any applicable law or third-party right.</p>
-
-            <h3 className="text-sm font-bold text-gray-900 pt-2">6. Data Collection, Recording, and Use</h3>
-            <p>By using the Service, User consents to the recording, storage, transcription, and AI-based analysis of interview dialogue, written responses, uploaded documents (including CVs and photographs), and related metadata. QANI may use de-identified and aggregated data to improve, train, and operate its AI systems and services. QANI will handle personal information in accordance with its Privacy Policy and applicable Australian Privacy Principles (APPs), but Users acknowledge inherent risks in any data transmission and storage, and QANI disclaims liability for unauthorized access to the extent permitted by law.</p>
-
-            <h3 className="text-sm font-bold text-gray-900 pt-2">7. Recruiter User Obligations</h3>
-            <p>Recruiter Users represent and warrant that their use of the Service, including any job postings, screening criteria, and hiring decisions, complies with all applicable employment, anti-discrimination, privacy, and labor laws in their jurisdiction. QANI is not responsible for ensuring Recruiter User compliance with such laws, and Recruiter Users assume full responsibility and liability for the legality of their hiring practices.</p>
-
-            <h3 className="text-sm font-bold text-gray-900 pt-2">8. Intellectual Property</h3>
-            <p>All software, algorithms, AI models, designs, trademarks, and content comprising the Service are and remain the exclusive property of QANI. Nothing in these Terms grants User any right, title, or interest in QANI's intellectual property except a limited, revocable, non-exclusive license to use the Service as intended. AI-generated outputs produced through the Service (including scorecards and summaries) may be used by the Recruiter User for internal hiring purposes only, and QANI retains the right to use such outputs in de-identified, aggregated form for product improvement.</p>
-
-            <h3 className="text-sm font-bold text-gray-900 pt-2">9. Account Suspension and Termination</h3>
-            <p>QANI reserves the right, at its sole discretion and without prior notice, to suspend, restrict, or terminate any account suspected of violating these Terms, engaging in fraudulent activity, or misusing the Service. QANI is not liable for any loss arising from such suspension or termination.</p>
-
-            <h3 className="text-sm font-bold text-gray-900 pt-2">10. Dispute Resolution and Governing Law</h3>
-            <p>These Terms are governed by the laws of New South Wales, Australia, without regard to conflict-of-law principles. Any dispute arising out of or relating to these Terms or the Service shall first be attempted to be resolved through good-faith negotiation. If unresolved within thirty (30) days, the dispute shall be submitted to confidential binding arbitration administered in Sydney, Australia, except where prohibited by applicable law, and each party shall bear its own legal costs unless the arbitrator determines otherwise. User waives any right to participate in a class action or class-wide arbitration to the extent permitted by law.</p>
-
-            <h3 className="text-sm font-bold text-gray-900 pt-2">11. Changes to the Service and Terms</h3>
-            <p>QANI may modify, suspend, or discontinue any part of the Service at any time without liability. QANI may update these Terms from time to time; continued use of the Service after such updates constitutes acceptance of the revised Terms.</p>
-
-            <h3 className="text-sm font-bold text-gray-900 pt-2">12. Severability and Entire Agreement</h3>
-            <p>If any provision of these Terms is found unenforceable, the remaining provisions shall remain in full force and effect. These Terms, together with QANI's Privacy Policy, constitute the entire agreement between User and QANI regarding the Service and supersede any prior agreements.</p>
-
-            <h3 className="text-sm font-bold text-gray-900 pt-2">13. Contact</h3>
-            <p>For questions regarding these Terms, contact QANI via the Contact page at qani.io.</p>
-          </div>
-          <div className="p-6 border-t border-gray-200">
-            <button
-              type="button"
-              onClick={() => { setTermsAccepted(true); setShowTermsModal(false); }}
-              className="w-full py-3 px-4 bg-gray-950 hover:bg-gray-900 text-white font-bold rounded-lg text-sm transition uppercase tracking-wider"
-            >
-              I Agree
-            </button>
-          </div>
-        </div>
-      </div>
-    )}
     </>
   );
 };
