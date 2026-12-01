@@ -580,7 +580,7 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
         <div className="max-w-7xl mx-auto pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-gray-500">
-          <span>{cms.footer?.copyright || "© 2026 QANI Platform Pty Ltd. ABN 00 000 000 000. All rights reserved."}</span>
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-2"><span>{cms.footer?.copyright || "© 2026 QANI Platform Pty Ltd. ABN 00 000 000 000. All rights reserved."}</span><a href="/legal/terms-of-business.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition">Terms of Business</a><a href="/legal/privacy-policy.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition">Privacy Policy</a></div>
           <div className="flex items-center gap-2 bg-blue-950/40 border border-blue-900/30 text-blue-400 py-1 px-3 rounded-full">
             <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse" />
             <span>All systems operational</span>
