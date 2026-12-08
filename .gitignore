@@ -10,3 +10,9 @@ out/
 .prisma/
 Documentation/
 *.zip
+
+# backups and editor leftovers
+backups/*.gz
+backups/*.log
+*.sql.gz
+*.bak
