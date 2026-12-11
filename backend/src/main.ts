@@ -1,4 +1,5 @@
 
+import 'dotenv/config'; // must be first: load .env before any module reads process.env
 import { errorHandler } from './middleware/errorHandler';
 import { AuthService } from './services/auth.service';
 import { NotificationsController } from './api/notifications/notifications.controller';
@@ -96,7 +97,7 @@ app.patch('/api/v1/auth/me', async (req: any, res: any) => {
     const token = req.headers.authorization?.replace('Bearer ', '');
     if (!token) return res.status(401).json({ error: 'Unauthorized' });
     const jwt = await import('jsonwebtoken');
-    const decoded: any = jwt.default.verify(token, process.env.JWT_SECRET || 'qani-secret-2026');
+    const decoded: any = jwt.default.verify(token, process.env.JWT_SECRET as string);
     const userId = decoded.userId || decoded.id;
     if (!userId) return res.status(401).json({ error: 'Unauthorized' });
     const { companyName, firstName, lastName, phone, location, email } = req.body;

@@ -1,7 +1,11 @@
 import bcryptjs from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'test-secret';
+const JWT_SECRET: string = (() => {
+  const s = process.env.JWT_SECRET;
+  if (!s) throw new Error('JWT_SECRET is not set - refusing to start with a default secret');
+  return s;
+})();
 const JWT_EXPIRY = '24h';
 const REFRESH_EXPIRY = '7d';
 
