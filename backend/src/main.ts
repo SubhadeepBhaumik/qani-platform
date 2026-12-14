@@ -2,6 +2,8 @@
 import 'dotenv/config'; // must be first: load .env before any module reads process.env
 import { errorHandler } from './middleware/errorHandler';
 import { AuthService } from './services/auth.service';
+import jobadderRouter from './api/integrations/jobadder.routes';
+import { startJobAdderKeepAlive } from './services/jobadder.service';
 import { NotificationsController } from './api/notifications/notifications.controller';
 import express, { Express, Request, Response } from 'express';
 import cors from 'cors';
@@ -216,6 +218,8 @@ app.get('/api/v1/test', (_req: Request, res: Response) => {
   res.json({ message: 'QANI API running', version: '1.0.0' });
 });
 
+app.use('/api/v1/integrations/jobadder', jobadderRouter);
+startJobAdderKeepAlive();
 app.use(errorHandler);
 
 
