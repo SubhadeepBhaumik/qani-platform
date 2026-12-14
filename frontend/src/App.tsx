@@ -75,7 +75,7 @@ const RouterSync: React.FC = () => {
   const location = useLocation();
   const isSyncing = useRef(false);
 
-  const PARAM_KEYS = ['jobId', 'applicationId', 'sessionId', 'editJobId', 'mode', 'candidateId', 'recruiterId', 'filterJobId'];
+  const PARAM_KEYS = ['jobId', 'applicationId', 'sessionId', 'editJobId', 'mode', 'candidateId', 'recruiterId', 'filterJobId', 'jobadder'];
   useEffect(() => {
     if (isSyncing.current) return;
     const targetPath = ROUTES[activeView] || '/';

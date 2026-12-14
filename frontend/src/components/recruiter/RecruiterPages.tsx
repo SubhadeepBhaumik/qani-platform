@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useApp, AppView } from '../AppContext';
 import { api } from '../../lib/api';
+import JobAdderIntegrationCard from './JobAdderIntegrationCard';
 import { Job, Application, User, ChatMessage } from '../../types';
 import { 
   ResponsiveContainer, 
@@ -227,6 +228,7 @@ const RecruiterSettings: React.FC<{ user: any; showToast: any }> = ({ user, show
           </button>
         ))}
       </div>
+      {settingsTab === "profile" && <JobAdderIntegrationCard showToast={showToast} />}
       {settingsTab === "profile" && (
         <div className="bg-white border border-gray-200 rounded-xl p-8 space-y-6 shadow-sm">
           <h3 className="text-base font-bold text-gray-900">Profile Information</h3>
