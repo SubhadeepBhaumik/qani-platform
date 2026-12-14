@@ -252,6 +252,12 @@ model IntegrationConnection {
   accessExpiresAt   DateTime
   status            String    @default("active") // active, revoked, error
   lastRefreshedAt   DateTime?
+  apiBaseUrl           String?   // 'api' from JobAdder token response
+  externalInstanceId   String?   // 'instance' from JobAdder token response
+  partnerActionId      String?   // our Partner Action button id
+  partnerActionSaltEnc String?   // AES-256-GCM payload - salt for hashed popup URLs
+  webhookId            String?
+  lastError            String?
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
 
